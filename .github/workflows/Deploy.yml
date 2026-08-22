@@ -17,7 +17,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           script: |
             set -e  # This tells the script to abort immediately if any command fails
-            cd /var/www/portfolio
+            cd /var/www/maans-portfolio/
             git pull origin main
             pnpm install
             pnpm build
