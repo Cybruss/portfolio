@@ -20,14 +20,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Navbar */}
         <header className="fixed top-0 w-full z-50 bg-navy/80 backdrop-blur-md border-b border-light-navy transition-all duration-300">
           <nav className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
-            <div className="text-green font-bold text-xl tracking-tighter">ARZ.</div>
-            <div className="hidden md:flex gap-6 font-mono text-sm">
+            {/* THE FIX: Wrapped ARZ in an anchor tag pointing to "/" */}
+            <a href="/" className="text-green font-bold text-xl tracking-tighter hover:text-green/80 transition-colors">
+              ARZ.
+            </a>
+            <div className="hidden md:flex gap-6 font-mono text-sm items-center">
               {portfolioConfig.navLinks.map((link, i) => (
                 <a key={link.name} href={link.url} className="hover:text-green transition-colors">
                   <span className="text-green mr-1">0{i + 1}.</span>{link.name}
                 </a>
               ))}
-              <a href="/resume.pdf" target="_blank" className="border border-green text-green px-4 py-1 rounded hover:bg-green/10 transition-colors ml-4">
+              <a href="/resume.pdf" target="_blank" className="border border-green text-green px-4 py-2 rounded hover:bg-green/10 transition-colors ml-4">
                 Resume
               </a>
             </div>
